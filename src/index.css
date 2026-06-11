@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,300..900;1,300..900&display=swap');
+
+@import "tailwindcss";
+
+/* Enable class-based dark mode toggling in Tailwind v4 */
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-honey: #FFC107;
+  --color-honey-dark: #E0A800;
+  --color-honey-light: #FFF8E1;
+  --color-sky: #4FC3F7;
+  --color-sky-dark: #0288D1;
+  --color-sky-light: #E1F5FE;
+  --color-pinky: #FF80AB;
+  --color-pinky-dark: #C51162;
+  --color-pinky-light: #FCE4EC;
+  --color-mint: #81C784;
+  --color-mint-dark: #388E3C;
+  --color-mint-light: #E8F5E9;
+  
+  /* Register non-standard slate colors used in components to prevent empty styles and fix contrast bugs */
+  --color-slate-150: #EEF2F6;
+  --color-slate-350: #94A3B8;
+  --color-slate-355: #94A3B8;
+  --color-slate-450: #64748B;
+  --color-slate-550: #475569;
+  --color-slate-555: #475569;
+  --color-slate-650: #334155;
+  --color-slate-750: #1E293B;
+  --color-slate-850: #0F172A;
+  
+  --font-display: 'Fredoka', 'Nunito', sans-serif;
+  --font-sans: 'Nunito', sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delayed: float-delayed 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow: spin 12s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(3deg); }
+  }
+  @keyframes float-delayed {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(15px) rotate(-3deg); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FAFAFA;
+  overflow-x: hidden;
+}
+
+.dark body {
+  background-color: #0F172A;
+  color: #F8FAFC;
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1E293B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFC107;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E0A800;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.dark .glass {
+  background: rgba(30, 41, 59, 0.7);
+}
+
+/* Masonry grid support */
+.masonry-grid {
+  display: flex;
+  margin-left: -16px; /* gutter size offset */
+  width: auto;
+}
+
+.masonry-grid_column {
+  padding-left: 16px; /* gutter size */
+  background-clip: padding-box;
+}
+
+/* Leaf/cloud shapes custom draw or clip path */
+.blob-shape {
+  border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+}
+
+.blob-shape-alt {
+  border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%;
+}
